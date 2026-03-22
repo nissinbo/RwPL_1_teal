@@ -97,12 +97,6 @@ format:
 
 ![](assets/videos/teal_gallery_efficacy.mp4){fig-align="center" width="80%"}
 
-## もうひとつ 💁
-
-[teal.gallery patient-profile](https://rinpharma.shinyapps.io/nest_patient-profile_dev/)
-
-![](assets/videos/teal_gallery_patient-profile.mp4){fig-align="center" width="80%"}
-
 ## 実装の雰囲気
 
 ```{r}
@@ -385,13 +379,12 @@ pak::pak("teal")
 
 ## 紹介しきれなかった `teal` のお役立ちリンク
 
-- <https://tomokinishikawa.quarto.pub/osakasas2024/>
-- <https://www.youtube.com/watch?v=rrLfHLfxVEE>
-- <https://phuse.s3.eu-central-1.amazonaws.com/Archive/2024/Connect/US/Bethesda/PRE_DV04.pdf>
-- <https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS13.pdf>
-- <https://parmsam.github.io/2026-phuse-us-connect-teal-adv/>
-- <https://www.youtube.com/watch?v=-LEVqskcAhk>
-- <https://www.youtube.com/watch?v=3S4_WROtFK8>
-- <https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS09.pdf>
-- <https://www.appsilon.com/post/innovating-pharma-with-teal>
-- <https://www.appsilon.com/post/tealflow-automating-clinical-reporting-apps-with-ai-and-teal>
+- [大阪SAS勉強会: Be lazy with teal](https://tomokinishikawa.quarto.pub/osakasas2024/)
+- [YouTube: teal workshop](https://www.youtube.com/watch?v=rrLfHLfxVEE)
+- [PHUSE US Connect 2024 Roche](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2024/Connect/US/Bethesda/PRE_DV04.pdf)
+- [PHUSE US Connect 2025 CIM Global](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS09.pdf)
+- [PHUSE US Connect 2025 Roche](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS13.pdf)
+- [PHUSE US Connect 2026 Pfizer](https://parmsam.github.io/2026-phuse-us-connect-teal-adv/)
+- [YouTube: Implementation of {teal} Shiny apps in DMC activity](https://www.youtube.com/watch?v=-LEVqskcAhk)
+- [Appsilon Blog: Innovating pharma with teal](https://www.appsilon.com/post/innovating-pharma-with-teal)
+- [Appsilon Blog: tealflow](https://www.appsilon.com/post/tealflow-automating-clinical-reporting-apps-with-ai-and-teal)
