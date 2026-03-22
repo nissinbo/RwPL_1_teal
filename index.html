@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.26">
+
+  <meta name="author" content="西川 寛来">
+  <meta name="dcterms.date" content="2026-04-08">
+  <title>teal の話</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #f8f8f2;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #f8f8f2; } /* Normal */
+    code span.al { color: #f07178; } /* Alert */
+    code span.an { color: #d4d0ab; } /* Annotation */
+    code span.at { color: #00e0e0; } /* Attribute */
+    code span.bn { color: #d4d0ab; } /* BaseN */
+    code span.bu { color: #abe338; } /* BuiltIn */
+    code span.cf { color: #ffa07a; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #abe338; } /* Char */
+    code span.cn { color: #ffd700; } /* Constant */
+    code span.co { color: #f8f8f2; font-style: italic; } /* Comment */
+    code span.cv { color: #ffd700; } /* CommentVar */
+    code span.do { color: #f8f8f2; } /* Documentation */
+    code span.dt { color: #ffa07a; } /* DataType */
+    code span.dv { color: #d4d0ab; } /* DecVal */
+    code span.er { color: #f07178; text-decoration: underline; } /* Error */
+    code span.ex { color: #00e0e0; font-weight: bold; } /* Extension */
+    code span.fl { color: #d4d0ab; } /* Float */
+    code span.fu { color: #ffa07a; } /* Function */
+    code span.im { color: #abe338; } /* Import */
+    code span.in { color: #d4d0ab; } /* Information */
+    code span.kw { color: #ffa07a; font-weight: bold; } /* Keyword */
+    code span.op { color: #ffa07a; } /* Operator */
+    code span.ot { color: #00e0e0; } /* Other */
+    code span.pp { color: #dcc6e0; } /* Preprocessor */
+    code span.re { color: #00e0e0; background-color: #f8f8f2; } /* RegionMarker */
+    code span.sc { color: #abe338; } /* SpecialChar */
+    code span.ss { color: #abe338; } /* SpecialString */
+    code span.st { color: #abe338; } /* String */
+    code span.va { color: #00e0e0; } /* Variable */
+    code span.vs { color: #abe338; } /* VerbatimString */
+    code span.wa { color: #dcc6e0; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-61c09bd4e055c4e147bbfcd77f3179b7.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-dark">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title"><code>teal</code> の話</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+西川 寛来 
+</div>
+</div>
+</div>
+
+  <p class="date">2026-04-08</p>
+</section>
+<section id="自己紹介" class="slide level2">
+<h2>自己紹介</h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<p><img data-src="https://github.com/nissinbo.png" style="width:65.0%"></p>
+</div><div class="column" style="width:65%;">
+<ul>
+<li>西川寛来
+<ul>
+<li>製薬業界で修行中</li>
+<li><a href="https://www.linkedin.com/in/tomokinishikawa/">LinkedIn</a></li>
+<li><a href="https://github.com/nissinbo">GitHub</a></li>
+</ul></li>
+</ul>
+</div></div>
+</section>
+<section id="こんな話をします" class="slide level2">
+<h2>こんな話をします 🙆</h2>
+<ul>
+<li><code>teal</code> とはなにか</li>
+<li>“あの日の CRAN” を使う</li>
+<li>OSS contribution について</li>
+</ul>
+</section>
+<section>
+<section id="teal-とはなにか" class="title-slide slide level1 center">
+<h1><code>teal</code> とはなにか</h1>
+
+</section>
+<section id="teal" class="slide level2">
+<h2><code>teal</code></h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<p><img data-src="https://raw.githubusercontent.com/insightsengineering/teal/main/man/figures/logo.svg" style="width:65.0%"></p>
+</div><div class="column" style="width:65%;">
+<ul>
+<li>Shiny で治験データ分析ダッシュボードを作るための R パッケージ
+<ul>
+<li><a href="https://github.com/insightsengineering/teal">GitHub</a></li>
+<li>Roche/Genentech 社の <a href="https://github.com/insightsengineering">Insights Engineering</a> が開発</li>
+</ul></li>
+<li><code>teal</code> を用いた FDA submission の検証が行われた
+<ul>
+<li><a href="https://github.com/RConsortium/submissions-pilot2">Submission Pilot 2</a>, <a href="https://rconsortium.shinyapps.io/submissions-pilot2/">Shiny app</a></li>
+<li><a href="https://github.com/RConsortium/submissions-pilot4-webR">Submission Pilot 4</a>, <a href="https://submissions-pilot4-webr.netlify.app/">Shiny app</a></li>
+</ul></li>
+</ul>
+</div></div>
+</section>
+<section id="活用場面" class="slide level2">
+<h2>活用場面</h2>
+<ul>
+<li>データモニタリング</li>
+<li>照会事項対応</li>
+<li>事後解析</li>
+<li>探索的な解析</li>
+<li>(将来的には) 承認申請</li>
+</ul>
+<p><strong>💁 治験データのダッシュボードでやれることは多い</strong></p>
+</section>
+<section id="製薬企業の採用事例" class="slide level2">
+<h2>製薬企業の採用事例</h2>
+<ul>
+<li>GSK
+<ul>
+<li><a href="https://phuse.s3.eu-central-1.amazonaws.com/Archive/2024/Connect/US/Bethesda/PRE_OS16.pdf">PHUSE US Connect 2024</a></li>
+</ul></li>
+<li>Sanofi
+<ul>
+<li><a href="https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_SD11.pdf">PHUSE US Connect 2025</a></li>
+</ul></li>
+<li>BMS, JnJ, Sanofi, Roche
+<ul>
+<li><a href="https://www.phuse-events.org/attend/frontend/reg/tOtherPage.csp?pageID=74587&amp;eventID=106&amp;traceRedir=2">PHUSE Working Group Events</a></li>
+</ul></li>
+</ul>
+<p>これ以外にも事例は増えている印象。日本でもやっていきましょう</p>
+</section>
+<section id="teal-で作った-shiny-はこんな感じ" class="slide level2">
+<h2><code>teal</code> で作った Shiny はこんな感じ 🙋</h2>
+<p><a href="https://rinpharma.shinyapps.io/nest_efficacy_stable/">teal.gallery efficacy</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="assets/videos/teal_gallery_efficacy.mp4" class="quarto-figure quarto-figure-center" style="width:80.0%" controls=""><a href="assets/videos/teal_gallery_efficacy.mp4">Video</a></video></p>
+</figure>
+</div>
+</section>
+<section id="もうひとつ" class="slide level2">
+<h2>もうひとつ 💁</h2>
+<p><a href="https://rinpharma.shinyapps.io/nest_patient-profile_dev/">teal.gallery patient-profile</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><video data-src="assets/videos/teal_gallery_patient-profile.mp4" class="quarto-figure quarto-figure-center" style="width:80.0%" controls=""><a href="assets/videos/teal_gallery_patient-profile.mp4">Video</a></video></p>
+</figure>
+</div>
+</section>
+<section id="実装の雰囲気" class="slide level2">
+<h2>実装の雰囲気</h2>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>app.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1" data-code-line-numbers="|1-5|7-13|15-23"><pre class="sourceCode numberSource r code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="co"># load libraries</span></span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a><span class="fu">library</span>(teal)</span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3"></a><span class="fu">library</span>(teal.modules.general)</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a><span class="fu">library</span>(teal.widgets)</span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5"></a><span class="fu">library</span>(sparkline)</span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a><span class="co"># teal_data object</span></span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8"></a>data <span class="ot">&lt;-</span> <span class="fu">teal_data</span>()</span>
+<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9"></a>data <span class="ot">&lt;-</span> <span class="fu">within</span>(data, {</span>
+<span id="annotated-cell-1-10"><a href="#annotated-cell-1-10"></a>  ADSL <span class="ot">&lt;-</span> teal.data<span class="sc">::</span>rADSL</span>
+<span id="annotated-cell-1-11"><a href="#annotated-cell-1-11"></a>  ADTTE <span class="ot">&lt;-</span> teal.data<span class="sc">::</span>rADTTE</span>
+<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12"></a>})</span>
+<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13"></a><span class="fu">join_keys</span>(data) <span class="ot">&lt;-</span> default_cdisc_join_keys[<span class="fu">names</span>(data)]</span>
+<span id="annotated-cell-1-14"><a href="#annotated-cell-1-14"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-15" class="code-annotation-target"><a href="#annotated-cell-1-15"></a><span class="co"># initialize the app</span></span>
+<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16"></a>app <span class="ot">&lt;-</span> <span class="fu">init</span>(</span>
+<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17"></a>  <span class="at">data =</span> data,</span>
+<span id="annotated-cell-1-18"><a href="#annotated-cell-1-18"></a>  <span class="at">modules =</span> <span class="fu">modules</span>(</span>
+<span id="annotated-cell-1-19"><a href="#annotated-cell-1-19"></a>    <span class="fu">tm_data_table</span>(),</span>
+<span id="annotated-cell-1-20"><a href="#annotated-cell-1-20"></a>    <span class="fu">tm_variable_browser</span>()</span>
+<span id="annotated-cell-1-21"><a href="#annotated-cell-1-21"></a>    <span class="co"># ここにモジュールを追加していく</span></span>
+<span id="annotated-cell-1-22"><a href="#annotated-cell-1-22"></a>  )</span>
+<span id="annotated-cell-1-23"><a href="#annotated-cell-1-23"></a>)</span>
+<span id="annotated-cell-1-24"><a href="#annotated-cell-1-24"></a></span>
+<span id="annotated-cell-1-25"><a href="#annotated-cell-1-25"></a><span class="fu">shinyApp</span>(app<span class="sc">$</span>ui, app<span class="sc">$</span>server)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="1,5" data-code-annotation="1">パッケージ読み込み</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="7,13" data-code-annotation="2">データと主キー変数を定義</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="15,23" data-code-annotation="3">モジュールの選択</span>
+</dd>
+</dl>
+</div>
+</div>
+<div class="fragment">
+<ul>
+<li>治験データでよく行われる分析手法をモジュールとして利用可能
+<ul>
+<li>裏では <code>tern</code> パッケージが動いている</li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="teal-を使うメリット" class="slide level2">
+<h2><code>teal</code> を使うメリット</h2>
+<p><strong>インタラクティブな探索</strong></p>
+<ul>
+<li>ユーザー自身でフィルタの操作や、カスタムレポートを出力</li>
+<li>解析部門の負担を減らし、エンドユーザーの満足度を高める</li>
+</ul>
+<div class="fragment">
+<p><strong>コード管理による効率性と再現性</strong></p>
+<ul>
+<li>試験間での横展開がしやすい</li>
+<li>アプリ上の操作を再現する R コードを出力</li>
+</ul>
+</div>
+<div class="fragment">
+<p><strong>モジュールによる標準化</strong></p>
+<ul>
+<li>生物統計に特化しており、要求に素早く対応</li>
+<li>ダッシュボードの作り方を揃えやすい</li>
+</ul>
+</div>
+</section>
+<section id="モジュールの探し方" class="slide level2">
+<h2>モジュールの探し方</h2>
+<ul>
+<li><code>teal.modules.*</code> のパッケージで各モジュールが利用可能
+<ul>
+<li><a href="https://insightsengineering.github.io/teal.modules.general/latest-tag/reference/index.html">teal.modules.general reference</a>, <a href="https://insightsengineering.github.io/teal.modules.clinical/latest-tag/reference/index.html">teal.modules.clinical reference</a></li>
+</ul></li>
+</ul>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="assets/images/variable_browser.png" style="width:80.0%"> <img data-src="assets/images/response_table.png" style="width:80.0%"></p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="assets/images/vitals.png" style="width:70.0%"> <img data-src="assets/images/adverse_events.png" style="width:70.0%"></p>
+</div></div>
+</section>
+<section id="ui-で簡単にデータをフィルタリング" class="slide level2">
+<h2>UI で簡単にデータをフィルタリング</h2>
+<p><img data-src="assets/images/filter.png"></p>
+</section>
+<section id="カスタムレポートを作る" class="slide level2">
+<h2>カスタムレポートを作る</h2>
+<p><img data-src="assets/images/report.png"></p>
+<p>表やグラフを組み合わせてレポートを出力可能 (html, pdf, pptx, docx)</p>
+</section>
+<section id="アプリ上の操作をコードとして出力" class="slide level2">
+<h2>アプリ上の操作をコードとして出力</h2>
+<p><img data-src="assets/images/show_r_code.png"></p>
+<p><a href="https://rinpharma.shinyapps.io/nest_efficacy_stable/" class="uri">https://rinpharma.shinyapps.io/nest_efficacy_stable/</a></p>
+</section>
+<section id="コードをコピペして実行すると" class="slide level2">
+<h2>コードをコピペして実行すると…</h2>
+<p><img data-src="assets/images/show_r_code_result.png"></p>
+</section>
+<section id="結果が再現された" class="slide level2">
+<h2>結果が再現された！</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href=""></a><span class="fu">library</span>(random.cdisc.data)</span>
+<span id="cb1-3"><a href=""></a><span class="fu">library</span>(nestcolor)</span>
+<span id="cb1-4"><a href=""></a><span class="fu">library</span>(sparkline)</span>
+<span id="cb1-5"><a href=""></a>ADSL <span class="ot">&lt;-</span> <span class="fu">radsl</span>(<span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href=""></a>.adsl_labels <span class="ot">&lt;-</span> teal.data<span class="sc">::</span><span class="fu">col_labels</span>(ADSL, <span class="at">fill =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-7"><a href=""></a>.char_vars_asl <span class="ot">&lt;-</span> <span class="fu">names</span>(<span class="fu">Filter</span>(isTRUE, <span class="fu">sapply</span>(ADSL, is.character)))</span>
+<span id="cb1-8"><a href=""></a>.adsl_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(.adsl_labels, <span class="at">AGEGR1 =</span> <span class="st">"Age Group"</span>)</span>
+<span id="cb1-9"><a href=""></a>ADSL <span class="ot">&lt;-</span> ADSL <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">AGEGR1 =</span> <span class="fu">factor</span>(<span class="fu">case_when</span>(AGE <span class="sc">&lt;</span> <span class="dv">45</span> <span class="sc">~</span> <span class="st">"&lt;45"</span>, AGE <span class="sc">&gt;=</span> <span class="dv">45</span> <span class="sc">~</span> <span class="st">"&gt;=45"</span>))) <span class="sc">%&gt;%</span> <span class="fu">mutate_at</span>(.char_vars_asl, factor)</span>
+<span id="cb1-10"><a href=""></a>teal.data<span class="sc">::</span><span class="fu">col_labels</span>(ADSL) <span class="ot">&lt;-</span> .adsl_labels</span>
+<span id="cb1-11"><a href=""></a>ADRS <span class="ot">&lt;-</span> <span class="fu">radrs</span>(ADSL, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb1-12"><a href=""></a>.adrs_labels <span class="ot">&lt;-</span> teal.data<span class="sc">::</span><span class="fu">col_labels</span>(ADRS, <span class="at">fill =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-13"><a href=""></a>ADRS <span class="ot">&lt;-</span> <span class="fu">filter</span>(ADRS, PARAMCD <span class="sc">==</span> <span class="st">"BESRSPI"</span> <span class="sc">|</span> AVISIT <span class="sc">==</span> <span class="st">"FOLLOW UP"</span>)</span>
+<span id="cb1-14"><a href=""></a>teal.data<span class="sc">::</span><span class="fu">col_labels</span>(ADRS) <span class="ot">&lt;-</span> .adrs_labels</span>
+<span id="cb1-15"><a href=""></a><span class="fu">stopifnot</span>(rlang<span class="sc">::</span><span class="fu">hash</span>(ADSL) <span class="sc">==</span> <span class="st">"a38e9170aea81f1199dfe480c202142e"</span>) <span class="co"># @linksto ADSL</span></span>
+<span id="cb1-16"><a href=""></a><span class="fu">stopifnot</span>(rlang<span class="sc">::</span><span class="fu">hash</span>(ADRS) <span class="sc">==</span> <span class="st">"b0d502767c7e9f7b2d9118c30570b61a"</span>) <span class="co"># @linksto ADRS</span></span>
+<span id="cb1-17"><a href=""></a>.raw_data <span class="ot">&lt;-</span> <span class="fu">list2env</span>(<span class="fu">list</span>(<span class="at">ADSL =</span> ADSL, <span class="at">ADRS =</span> ADRS))</span>
+<span id="cb1-18"><a href=""></a><span class="fu">lockEnvironment</span>(.raw_data) <span class="co"># @linksto .raw_data</span></span>
+<span id="cb1-19"><a href=""></a>ADRS <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(<span class="at">x =</span> ADRS, <span class="at">y =</span> ADSL[, <span class="fu">c</span>(<span class="st">"STUDYID"</span>, <span class="st">"USUBJID"</span>), <span class="at">drop =</span> <span class="cn">FALSE</span>], <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"STUDYID"</span>, <span class="st">"USUBJID"</span>))</span>
+<span id="cb1-20"><a href=""></a><span class="fu">library</span>(magrittr)</span>
+<span id="cb1-21"><a href=""></a>ANL_1 <span class="ot">&lt;-</span> ADSL <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">select</span>(STUDYID, USUBJID, ARM, STRATA1)</span>
+<span id="cb1-22"><a href=""></a>ANL_2 <span class="ot">&lt;-</span> ADRS <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(PARAMCD <span class="sc">==</span> <span class="st">"BESRSPI"</span>) <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">select</span>(STUDYID, USUBJID, PARAMCD, AVISIT)</span>
+<span id="cb1-23"><a href=""></a>ANL_3 <span class="ot">&lt;-</span> ADRS <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">select</span>(STUDYID, USUBJID, PARAMCD, AVISIT, AVALC)</span>
+<span id="cb1-24"><a href=""></a>ANL <span class="ot">&lt;-</span> ANL_1</span>
+<span id="cb1-25"><a href=""></a>ANL <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(ANL, ANL_2, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"STUDYID"</span>, <span class="st">"USUBJID"</span>))</span>
+<span id="cb1-26"><a href=""></a>ANL <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(ANL, ANL_3, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"STUDYID"</span>, <span class="st">"USUBJID"</span>, <span class="st">"PARAMCD"</span>, <span class="st">"AVISIT"</span>))</span>
+<span id="cb1-27"><a href=""></a>ANL <span class="ot">&lt;-</span> ANL <span class="sc">%&gt;%</span> teal.data<span class="sc">::</span><span class="fu">col_relabel</span>(<span class="at">ARM =</span> <span class="st">"Description of Planned Arm"</span>, <span class="at">PARAMCD =</span> <span class="st">"Parameter Code"</span>, <span class="at">STRATA1 =</span> <span class="st">"Stratification Factor 1"</span>, <span class="at">AVALC =</span> <span class="st">"Analysis Value (C)"</span>)</span>
+<span id="cb1-28"><a href=""></a><span class="fu">library</span>(magrittr)</span>
+<span id="cb1-29"><a href=""></a>ANL_ADSL_1 <span class="ot">&lt;-</span> ADSL <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">select</span>(STUDYID, USUBJID, ARM, STRATA1)</span>
+<span id="cb1-30"><a href=""></a>ANL_ADSL <span class="ot">&lt;-</span> ANL_ADSL_1</span>
+<span id="cb1-31"><a href=""></a>ANL_ADSL <span class="ot">&lt;-</span> ANL_ADSL <span class="sc">%&gt;%</span> teal.data<span class="sc">::</span><span class="fu">col_relabel</span>(<span class="at">ARM =</span> <span class="st">"Description of Planned Arm"</span>, <span class="at">STRATA1 =</span> <span class="st">"Stratification Factor 1"</span>)</span>
+<span id="cb1-32"><a href=""></a>anl <span class="ot">&lt;-</span> ANL <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">ARM =</span> <span class="fu">droplevels</span>(ARM)) <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">is_rsp =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(<span class="sc">!</span><span class="fu">is.na</span>(AVALC), AVALC <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"CR"</span>, <span class="st">"PR"</span>), <span class="cn">NA</span>)) <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">AVALC =</span> <span class="fu">factor</span>(AVALC, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"CR"</span>, <span class="st">"PR"</span>, <span class="st">"SD"</span>)))</span>
+<span id="cb1-33"><a href=""></a>ANL_ADSL <span class="ot">&lt;-</span> ANL_ADSL <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">ARM =</span> <span class="fu">droplevels</span>(ARM)) <span class="sc">%&gt;%</span> tern<span class="sc">::</span><span class="fu">df_explicit_na</span>(<span class="at">na_level =</span> <span class="st">"&lt;Missing&gt;"</span>)</span>
+<span id="cb1-34"><a href=""></a>lyt <span class="ot">&lt;-</span> rtables<span class="sc">::</span><span class="fu">basic_table</span>(<span class="at">show_colcounts =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">"Table of BESRSPI for CR and PR Responders"</span>, <span class="at">subtitles =</span> <span class="st">"Stratified by STRATA1"</span>) <span class="sc">%&gt;%</span> rtables<span class="sc">::</span><span class="fu">split_cols_by</span>(<span class="at">var =</span> <span class="st">"ARM"</span>) <span class="sc">%&gt;%</span> tern<span class="sc">::</span><span class="fu">estimate_proportion</span>(<span class="at">vars =</span> <span class="st">"is_rsp"</span>, <span class="at">conf_level =</span> <span class="fl">0.95</span>, <span class="at">method =</span> <span class="st">"waldcc"</span>, <span class="at">table_names =</span> <span class="st">"prop_est"</span>, <span class="at">denom =</span> <span class="st">"N_col"</span>)</span>
+<span id="cb1-35"><a href=""></a>table <span class="ot">&lt;-</span> rtables<span class="sc">::</span><span class="fu">build_table</span>(<span class="at">lyt =</span> lyt, <span class="at">df =</span> anl, <span class="at">alt_counts_df =</span> ANL_ADSL)</span>
+<span id="cb1-36"><a href=""></a>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Table of BESRSPI for CR and PR Responders
+Stratified by STRATA1
+
+——————————————————————————————————————————————————————————————————————————————
+                                   A: Drug X      B: Placebo    C: Combination
+                                    (N=133)        (N=141)         (N=126)    
+——————————————————————————————————————————————————————————————————————————————
+Responders                        131 (98.5%)    134 (95.0%)     126 (100.0%) 
+95% CI (Wald, with correction)   (96.1, 100.0)   (91.1, 99.0)   (99.6, 100.0) </code></pre>
+</div>
+</div>
+</section>
+<section id="teal-の歴史を歩む" class="slide level2">
+<h2><code>teal</code> の歴史を歩む</h2>
+<p>v0.16.0 -&gt; v1.0.0 にメジャーアップデートした際の <a href="https://insightsengineering.github.io/teal/latest-tag/news/index.html">Changelog</a> を見てみる</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/images/changelog.png" class="quarto-figure quarto-figure-center" style="width:45.0%"></p>
+</figure>
+</div>
+</section>
+<section id="v1.0.0-で何が変わった" class="slide level2">
+<h2>v1.0.0 で何が変わった？</h2>
+<p>「UI を大幅刷新、<code>bslib</code> 使ってレイアウト改善したよ」とのこと</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/images/changelog_letssee.png" class="quarto-figure quarto-figure-center" style="width:45.0%"></p>
+</figure>
+</div>
+</section>
+<section id="ui-を比べてみる" class="slide level2">
+<h2>UI を比べてみる</h2>
+<div class="columns">
+<div class="column">
+<p><a href="https://nissinbo-teal-efficacy-0-16-0.share.connect.posit.cloud"><strong>v0.16.0</strong></a></p>
+<p><img data-src="assets/images/teal_0.16.0.png"></p>
+</div><div class="column">
+<p><a href="https://nissinbo-teal-efficacy-1-0-0.share.connect.posit.cloud"><strong>v1.0.0</strong></a></p>
+<p><img data-src="assets/images/teal_1.0.0.png"></p>
+</div></div>
+<div class="fragment">
+<ul>
+<li>めっちゃ変わった!!!
+<ul>
+<li>全体的にモダンなデザイン</li>
+<li>モジュール選択がタブからドロップダウンに</li>
+<li>フィルタパネルの位置が変わった</li>
+</ul></li>
+</ul>
+</div>
+</section></section>
+<section>
+<section id="あの日の-cran-を使う" class="title-slide slide level1 center">
+<h1>“あの日の CRAN” を使う</h1>
+
+</section>
+<section id="バージョンを指定してインストールはできるけど" class="slide level2">
+<h2>バージョンを指定してインストールはできるけど…</h2>
+<p>パッケージのインストールには <code>pak::pak()</code> が便利です。使いましょう。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="co"># バージョンを指定してインストール</span></span>
+<span id="cb3-2"><a href=""></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"teal@1.0.0"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li class="fragment">デフォルトでは <a href="https://cran.r-project.org/src/contrib/Archive">CRAN binary archive</a> から指定バージョンをインストール</li>
+<li class="fragment">指定したパッケージ以外は「本日の CRAN」を参照する
+<ul>
+<li class="fragment">依存パッケージはどうなる？</li>
+<li class="fragment">複数パッケージをバージョン指定してダウンロードしたい時は？</li>
+</ul></li>
+</ul>
+<div class="fragment">
+<p>🤔 <strong>依存パッケージなども含めて”当時の環境”をそのまま再現したい</strong></p>
+</div>
+</section>
+<section id="p3m-とは" class="slide level2">
+<h2>P3M とは？</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/images/p3m.png" class="quarto-figure quarto-figure-center" style="width:70.0%"></p>
+</figure>
+</div>
+<ul>
+<li><a href="https://packagemanager.posit.co/client/">Posit Public Package Manager (P3M)</a>
+<ul>
+<li>Posit 社が提供する パッケージリポジトリ</li>
+<li>指定した日付の CRAN snapshot を利用可能
+<ul>
+<li>Windows の例: <code>https://packagemanager.posit.co/cran/2025-08-21</code></li>
+</ul></li>
+</ul></li>
+</ul>
+</section>
+<section id="p3m-を使ってあの日の-cran-を使う" class="slide level2">
+<h2>P3M を使って”あの日の CRAN” を使う</h2>
+<p><code>pak::repo_add()</code> や <code>pak::repo_resolve()</code> で CRAN snapshot をリポジトリとして追加する</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a><span class="co"># パッケージのバージョンを指定すると、CRAN リリースの翌日の snapshot を参照する</span></span>
+<span id="cb4-2"><a href=""></a>pak<span class="sc">::</span><span class="fu">repo_add</span>(<span class="at">CRAN =</span> pak<span class="sc">::</span><span class="fu">repo_resolve</span>(<span class="st">"PPM@teal-1.0.0"</span>))</span>
+<span id="cb4-3"><a href=""></a></span>
+<span id="cb4-4"><a href=""></a><span class="co"># 直接日付を指定してもOK</span></span>
+<span id="cb4-5"><a href=""></a>pak<span class="sc">::</span><span class="fu">repo_add</span>(<span class="at">CRAN =</span> <span class="st">"PPM@2025-08-21"</span>)</span>
+<span id="cb4-6"><a href=""></a></span>
+<span id="cb4-7"><a href=""></a><span class="co"># 指定した CRAN snapshot でインストール</span></span>
+<span id="cb4-8"><a href=""></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"teal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="fragment">
+<p>💁️ <strong>“あの日の CRAN” を使うテクニックは、製薬業界や承認申請周りで重要になりそう</strong></p>
+</div>
+</section></section>
+<section>
+<section id="oss-contribution-について" class="title-slide slide level1 center">
+<h1>OSS contribution について</h1>
+
+</section>
+<section id="teal-に貢献してみよう" class="slide level2">
+<h2><code>teal</code> に貢献してみよう</h2>
+<ul>
+<li>コミュニティが活発
+<ul>
+<li>プレゼンテーション・ウェビナーも頻繁に開催</li>
+<li><a href="https://pharmaverse.org/support/">Pharmaverse Slack</a> のチャンネルもある</li>
+</ul></li>
+<li>機能追加の要望が多い</li>
+<li>バグ報告 (= 伸びしろ) もまだまだある</li>
+<li>開発チームが親切で、初心者歓迎の雰囲気</li>
+<li>他社の統計プログラマーとの協働の機会</li>
+</ul>
+</section>
+<section id="oss-contribution-の流れ" class="slide level2">
+<h2>OSS contribution の流れ</h2>
+<ol type="1">
+<li>興味のある issue を見てみる
+<ul>
+<li><a href="https://zenn.dev/ryo_manba/articles/a4c8609f658fa2">good first issue</a>から選ぶとよさそう
+<ul>
+<li>例: <a href="https://github.com/insightsengineering/teal.modules.general/issues/629"><code>ggplot2</code> の deprecated な関数を置き換える</a></li>
+</ul></li>
+</ul></li>
+<li>Fork して修正・動作確認</li>
+<li>Pull Request 送信</li>
+<li>レビュー対応 → マージ 🎉</li>
+</ol>
+</section>
+<section id="pr-を送ってみた" class="slide level2">
+<h2>PR を送ってみた</h2>
+<ul>
+<li><a href="https://github.com/insightsengineering/teal.modules.general/pull/983">data table の重複削除で余計な列が入る問題</a></li>
+<li><a href="https://github.com/insightsengineering/teal.modules.clinical/pull/1466">AE summary table のフィルタのバグ</a></li>
+</ul>
+<p>些細な貢献だけど、自分が使っているツールを自分で改善する体験は楽しいし、モチベーションも上がる みたいなことを書く</p>
+</section></section>
+<section>
+<section id="まとめ" class="title-slide slide level1 center">
+<h1>まとめ</h1>
+
+</section>
+<section id="やっていきましょう" class="slide level2">
+<h2>やっていきましょう</h2>
+<p>🤝 <strong><code>teal</code></strong></p>
+<ul>
+<li>治験データのダッシュボード作成に最適</li>
+<li>多くの企業で採用実績あり</li>
+<li>エンドユーザーが自分でレポートを作れる</li>
+<li>P3M で”あの日の CRAN” を使おう</li>
+</ul>
+<p>♥️ <strong>OSS contribution</strong></p>
+<ul>
+<li>まずは good first issue から</li>
+<li>自分が使っているツールを自分で改善できる</li>
+</ul>
+</section></section>
+<section>
+<section id="enjoy" class="title-slide slide level1 center">
+<h1>Enjoy 🙋</h1>
+
+</section>
+<section id="紹介しきれなかった-teal-のお役立ちリンク" class="slide level2">
+<h2>紹介しきれなかった <code>teal</code> のお役立ちリンク</h2>
+<ul>
+<li><a href="https://tomokinishikawa.quarto.pub/osakasas2024/" class="uri">https://tomokinishikawa.quarto.pub/osakasas2024/</a></li>
+<li><a href="https://www.youtube.com/watch?v=rrLfHLfxVEE" class="uri">https://www.youtube.com/watch?v=rrLfHLfxVEE</a></li>
+<li><a href="https://phuse.s3.eu-central-1.amazonaws.com/Archive/2024/Connect/US/Bethesda/PRE_DV04.pdf" class="uri">https://phuse.s3.eu-central-1.amazonaws.com/Archive/2024/Connect/US/Bethesda/PRE_DV04.pdf</a></li>
+<li><a href="https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS13.pdf" class="uri">https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS13.pdf</a></li>
+<li><a href="https://parmsam.github.io/2026-phuse-us-connect-teal-adv/" class="uri">https://parmsam.github.io/2026-phuse-us-connect-teal-adv/</a></li>
+<li><a href="https://www.youtube.com/watch?v=-LEVqskcAhk" class="uri">https://www.youtube.com/watch?v=-LEVqskcAhk</a></li>
+<li><a href="https://www.youtube.com/watch?v=3S4_WROtFK8" class="uri">https://www.youtube.com/watch?v=3S4_WROtFK8</a></li>
+<li><a href="https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS09.pdf" class="uri">https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PRE_OS09.pdf</a></li>
+<li><a href="https://www.appsilon.com/post/innovating-pharma-with-teal" class="uri">https://www.appsilon.com/post/innovating-pharma-with-teal</a></li>
+<li><a href="https://www.appsilon.com/post/tealflow-automating-clinical-reporting-apps-with-ai-and-teal" class="uri">https://www.appsilon.com/post/tealflow-automating-clinical-reporting-apps-with-ai-and-teal</a></li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="https://github.com/R-with-Pharma-Labo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>R with Pharma Lab#1</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+            let selectedAnnoteEl;
+            const selectorForAnnotation = ( cell, annotation) => {
+              let cellAttr = 'data-code-cell="' + cell + '"';
+              let lineAttr = 'data-code-annotation="' +  annotation + '"';
+              const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+              return selector;
+            }
+            const selectCodeLines = (annoteEl) => {
+              const doc = window.document;
+              const targetCell = annoteEl.getAttribute("data-target-cell");
+              const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+              const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+              const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+              const lineIds = lines.map((line) => {
+                return targetCell + "-" + line;
+              })
+              let top = null;
+              let height = null;
+              let parent = null;
+              if (lineIds.length > 0) {
+                  //compute the position of the single el (top and bottom and make a div)
+                  const el = window.document.getElementById(lineIds[0]);
+                  top = el.offsetTop;
+                  height = el.offsetHeight;
+                  parent = el.parentElement.parentElement;
+                if (lineIds.length > 1) {
+                  const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                  const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+                  height = bottom - top;
+                }
+                if (top !== null && height !== null && parent !== null) {
+                  // cook up a div (if necessary) and position it 
+                  let div = window.document.getElementById("code-annotation-line-highlight");
+                  if (div === null) {
+                    div = window.document.createElement("div");
+                    div.setAttribute("id", "code-annotation-line-highlight");
+                    div.style.position = 'absolute';
+                    parent.appendChild(div);
+                  }
+                  div.style.top = top - 2 + "px";
+                  div.style.height = height + 4 + "px";
+                  div.style.left = 0;
+                  let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                  if (gutterDiv === null) {
+                    gutterDiv = window.document.createElement("div");
+                    gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                    gutterDiv.style.position = 'absolute';
+                    const codeCell = window.document.getElementById(targetCell);
+                    const gutter = codeCell.querySelector('.code-annotation-gutter');
+                    gutter.appendChild(gutterDiv);
+                  }
+                  gutterDiv.style.top = top - 2 + "px";
+                  gutterDiv.style.height = height + 4 + "px";
+                }
+                selectedAnnoteEl = annoteEl;
+              }
+            };
+            const unselectCodeLines = () => {
+              const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+              elementsIds.forEach((elId) => {
+                const div = window.document.getElementById(elId);
+                if (div) {
+                  div.remove();
+                }
+              });
+              selectedAnnoteEl = undefined;
+            };
+              // Handle positioning of the toggle
+          window.addEventListener(
+            "resize",
+            throttle(() => {
+              elRect = undefined;
+              if (selectedAnnoteEl) {
+                selectCodeLines(selectedAnnoteEl);
+              }
+            }, 10)
+          );
+          function throttle(fn, ms) {
+          let throttle = false;
+          let timer;
+            return (...args) => {
+              if(!throttle) { // first call gets through
+                  fn.apply(this, args);
+                  throttle = true;
+              } else { // all the others get throttled
+                  if(timer) clearTimeout(timer); // cancel #2
+                  timer = setTimeout(() => {
+                    fn.apply(this, args);
+                    timer = throttle = false;
+                  }, ms);
+              }
+            };
+          }
+            const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+            for (let i=0; i<annoteTargets.length; i++) {
+              const annoteTarget = annoteTargets[i];
+              const targetCell = annoteTarget.getAttribute("data-target-cell");
+              const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+              const contentFn = () => {
+                const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+                if (content) {
+                  const tipContent = content.cloneNode(true);
+                  tipContent.classList.add("code-annotation-tip-content");
+                  return tipContent.outerHTML;
+                }
+              }
+              const config = {
+                allowHTML: true,
+                content: contentFn,
+                onShow: (instance) => {
+                  selectCodeLines(instance.reference);
+                  instance.reference.classList.add('code-annotation-active');
+                  window.tippy.hideAll();
+                },
+                onHide: (instance) => {
+                  unselectCodeLines();
+                  instance.reference.classList.remove('code-annotation-active');
+                },
+                maxWidth: 300,
+                delay: [50, 0],
+                duration: [200, 0],
+                offset: [5, 10],
+                arrow: true,
+                appendTo: function(el) {
+                  return el.parentElement.parentElement.parentElement;
+                },
+                interactive: true,
+                interactiveBorder: 10,
+                theme: 'light-border',
+                placement: 'right',
+                popperOptions: {
+                  modifiers: [
+                  {
+                    name: 'flip',
+                    options: {
+                      flipVariations: false, // true by default
+                      allowedAutoPlacements: ['right'],
+                      fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                    },
+                  },
+                  {
+                    name: 'preventOverflow',
+                    options: {
+                      mainAxis: false,
+                      altAxis: false
+                    }
+                  }
+                  ]        
+                }      
+              };
+              window.tippy(annoteTarget, config); 
+            }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
