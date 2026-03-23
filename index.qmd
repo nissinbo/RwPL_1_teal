@@ -22,6 +22,12 @@ format:
     auto-stretch: false
 ---
 
+## スライドはこちら
+
+- <https://nissinbo.github.io/RwPL_1_teal/>
+
+![](assets/images/qr_code.png){fig-align="center" width="30%"}
+
 ## 自己紹介
 
 ::: {.columns}
@@ -162,7 +168,7 @@ shinyApp(app$ui, app$server)
 ## モジュールの探し方
 
 - `teal.modules.*` のパッケージで各モジュールが利用可能
-  - [teal.modules.general reference](https://insightsengineering.github.io/teal.modules.general/latest-tag/reference/index.html), [teal.modules.clinical reference](https://insightsengineering.github.io/teal.modules.clinical/latest-tag/reference/index.html)
+  - [teal.modules.general](https://insightsengineering.github.io/teal.modules.general/latest-tag/reference/index.html), [teal.modules.clinical](https://insightsengineering.github.io/teal.modules.clinical/latest-tag/reference/index.html)
 
 :::: {.columns}
 
