@@ -362,8 +362,7 @@ pak::pak("teal")
 - [data table の重複削除で余計な列が入る問題](https://github.com/insightsengineering/teal.modules.general/pull/983)
 - [AE summary table のフィルタのバグ](https://github.com/insightsengineering/teal.modules.clinical/pull/1466)
 
-些細な貢献だけど、自分が使っているツールを自分で改善する体験は楽しいし、モチベーションも上がる
-みたいなことを書く
+些細な貢献かもしれないが、自分が使っているツールを自分で改善する体験は楽しい
 
 # まとめ
 
